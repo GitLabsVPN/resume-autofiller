@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Autofiller",
+  "description": "Automatically fills job application forms with data from your resume. Powered by PDF.js and Natural Language Processing. Created by homelabsvpn@proton.me",
+  "version": "1.0.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "host_permissions": [
+    "https://*.indeed.com/*",
+    "https://*.glassdoor.com/*",
+    "https://*.linkedin.com/*",
+    "https://*.duckduckgo.com/*",
+    "https://*.example.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "runtime",
+    "background"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "bootstrap": false
+}
